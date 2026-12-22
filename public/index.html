@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advisor Handoff</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span>Advisor Handoff</div>
+    <span class="demo-label"><span aria-hidden="true"></span> Synthetic data</span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Consultations</h2>
+      <nav id="case-list" aria-label="Consultations"></nav>
+    </aside>
+    <main id="workspace" aria-labelledby="case-name" hidden>
+      <header class="case-heading">
+        <div><p class="case-id" id="case-id"></p><h1 id="case-name"></h1><p class="subject" id="case-subject"></p></div>
+        <span class="pill" id="case-status"></span>
+      </header>
+      <div class="panels">
+        <section class="panel" aria-labelledby="intake-title">
+          <header class="panel-title">
+            <div><h2 id="intake-title">Consultation notes</h2><p>Fill in the template as you talk with the student.</p></div>
+            <button id="load-example" type="button" class="quiet">Load example</button>
+          </header>
+          <form id="intake-form">
+            <div id="intake-fields"></div>
+            <div class="form-actions">
+              <label class="provider-choice" id="provider-choice" hidden><input type="checkbox" id="use-openai"> Send these synthetic notes to OpenAI</label>
+              <button class="primary" id="generate" type="submit">Generate draft <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+        <section class="panel card-panel" aria-labelledby="card-title">
+          <header class="panel-title">
+            <div><h2 id="card-title" tabindex="-1">Handoff card</h2><p id="card-description"></p></div>
+            <span id="card-badge" class="pill" hidden></span>
+          </header>
+          <div id="card-content"></div>
+          <footer class="card-actions" id="card-actions" hidden>
+            <p id="review-hint"></p>
+            <button type="button" class="primary" id="confirm-card">Confirm &amp; save</button>
+          </footer>
+        </section>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </main>
+    <p id="load-status" role="status">Loading consultations…</p>
+  </div>
+</body>
+</html>
